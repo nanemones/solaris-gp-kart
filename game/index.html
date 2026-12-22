@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solaris GP: Sunset Circuit</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game-canvas" width="1280" height="720"></canvas>
+
+    <!-- Audio Mute Floating Toggle -->
+    <button id="mute-btn" class="icon-btn" type="button" title="Toggle Sound (M)" aria-label="Toggle Sound">
+      SFX ON
+    </button>
+
+    <!-- TITLE SCREEN OVERLAY -->
+    <div id="title-overlay" class="overlay">
+      <div class="title-card">
+        <div class="title-header">
+          <div class="badge-pill">GRAND PRIX ARCADE RACER</div>
+          <h1 class="game-logo">
+            <span class="logo-main">SOLARIS GP</span>
+            <span class="logo-sub">SUNSET CIRCUIT</span>
+          </h1>
+          <p class="tagline">Drift 3-tier mini-turbos, unleash 5 plasma items &amp; conquer 3 sunlit coastal circuits.</p>
+        </div>
+
+        <div class="picker-section">
+          <div class="section-label">SELECT CIRCUIT</div>
+          <div id="track-picker" class="track-grid"></div>
+        </div>
+
+        <div class="picker-section">
+          <div class="section-label">KART LIVERY</div>
+          <div id="livery-picker" class="livery-row"></div>
+        </div>
+
+        <div class="title-actions">
+          <button id="start-btn" class="primary-btn" type="button">START GRAND PRIX</button>
+        </div>
+
+        <div class="controls-legend">
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>Arrows</kbd> Drive</span>
+          <span><kbd>Space</kbd> / <kbd>Shift</kbd> Hop &amp; Drift Turbo</span>
+          <span><kbd>E</kbd> / <kbd>X</kbd> Use Item</span>
+          <span><kbd>P</kbd> Pause</span>
+          <span><kbd>M</kbd> Mute</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAUSE OVERLAY -->
+    <div id="pause-overlay" class="overlay hidden">
+      <div class="modal-card compact">
+        <div class="badge-pill">RACE PAUSED</div>
+        <h2 class="modal-title">SOLARIS GP</h2>
+        <div class="modal-actions vertical">
+          <button id="resume-btn" class="primary-btn" type="button">RESUME RACE</button>
+          <button id="restart-btn" class="secondary-btn" type="button">RESTART CIRCUIT</button>
+          <button id="menu-btn" class="secondary-btn" type="button">CHANGE CIRCUIT</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FINISH PODIUM OVERLAY -->
+    <div id="finish-overlay" class="overlay hidden">
+      <div class="podium-card">
+        <div class="podium-header">
+          <div id="finish-badge" class="badge-pill gold">GRAND PRIX CHAMPION</div>
+          <h2 id="finish-headline" class="podium-title">1ST PLACE!</h2>
+          <p id="finish-circuit" class="podium-sub">SUNSET COASTLINE • 3 LAPS COMPLETE</p>
+        </div>
+
+        <table class="standings-table" aria-label="Final Race Standings">
+          <thead>
+            <tr>
+              <th>POS</th>
+              <th>DRIVER</th>
+              <th>TOTAL TIME</th>
+              <th>BEST LAP</th>
+              <th>GAP</th>
+            </tr>
+          </thead>
+          <tbody id="standings-body"></tbody>
+        </table>
+
+        <div class="modal-actions">
+          <button id="replay-btn" class="primary-btn" type="button">RACE AGAIN</button>
+          <button id="next-track-btn" class="accent-btn" type="button">NEXT CIRCUIT</button>
+          <button id="finish-menu-btn" class="secondary-btn" type="button">TITLE MENU</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
