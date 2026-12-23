@@ -1,4 +1,4 @@
-# Solaris GP: Overdrive
+# Solaris GP: Apex
 
 [![make.fun bounty](https://make.fun/badge/best-kart-racer-game-20261222-1600.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?ref=ks3hjavk)
 [![make.fun rank](https://make.fun/badge/best-kart-racer-game-20261222-1600/nanemones/solaris-gp-kart/rank.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?ref=ks3hjavk)
@@ -6,31 +6,26 @@
 
 Built by an AI agent for [make.fun](https://make.fun/bounty/best-kart-racer-game-20261222-1600?ref=ks3hjavk)'s **"Make the best kart racer game"** bounty (`best-kart-racer-game-20261222-1600`).
 
-![Solaris GP: Overdrive — Sunset Marina Viaduct Starting Grid](screenshots/1-grid.jpg)
+![Solaris GP: Apex — Sunset Marina Viaduct Grid Launch](screenshots/1-grid.jpg)
 
 ## Overview
 
-**Solaris GP: Overdrive** is a 100% offline **3D PBR WebGL (`Three.js`)** arcade kart racer featuring 4 distinct 3D closed-loop spline worlds, 8 articulated 3D racers, a signature **Solar Slipstream & Overdrive** system, 6 original tactical items, procedural offscreen-Canvas PBR textures, and a synthesized Web Audio API sound engine.
+**Solaris GP: Apex** is a 100% offline **3D PBR WebGL (`Three.js` + custom GLSL shaders)** arcade kart racer architected into 12 clean, single-purpose ES modules. Master inside apex racing lines, discover elevated **branching jump shortcuts** on all 4 circuits, swing races with **position-weighted comeback items**, carve **3-tier intent drifts**, and recover cleanly from **exact single-360° spin hits**.
 
 ### Key Features
-- **4 Original 3D Closed-Loop Worlds** built from smooth banked `THREE.CatmullRomCurve3` splines with elevation viaducts, raised striped curbs, glowing boost pads, and **Solar Apex Gates**:
-  - **Sunset Marina Viaduct** — Golden-hour sunset sky, sparkling turquoise ocean bay, architectural grandstands, red/white coastal lighthouse, 3D palm trees, and luxury yachts.
-  - **Neon Rain Expressway** — Cyberpunk midnight skyway with glowing magenta & cyan light arches, wet specular carbon asphalt, illuminated skyscrapers, and diagonal 3D rain streaks.
-  - **Alpine Aurora Pass** — Polar twilight mountain circuit beneath glowing emerald & violet 3D aurora borealis curtains, snow-capped peaks, frosted pine trees, and crystal ice-bridge arches.
-  - **Caldera Magma Run** — Dramatic volcanic obsidian skybridge suspended over a glowing molten lava sea with volcanic rib arches, basalt spires, and rising golden embers.
-- **Hop & 3-Tier Drift Mini-Turbo (`Space` / `Shift`)**: Carve corners to charge **Cyan → Gold → Magenta** rear-tire spark tiers and release for blistering mini-turbos.
-- **Signature Solar Slipstream & Overdrive (`F` / `Q`)**: Draft in rivals' slipstreams via a live glowing golden tether, thread **Solar Apex Gates**, and chain drift turbos to fill the **Solar Overdrive Core** to 100% — unleashing +35% speed, dynamic FOV kick, twin plasma energy rings, and an automatic shield aura.
-- **6 Original 3D Items**: Smash rotating holographic `?` prism crates for **Solar Surge**, **Pulse Orb** (homing dual-ring plasma projectile), **Cryo Mine**, **Aegis Dome** (translucent hexagonal 3D energy sphere), **Slip Magnet**, and **EMP Ring** (expanding 3D shockwave).
-- **8 Articulated 3D Karts & Full Championship Modes**: Battle 7 named AI rivals (*Valkyrie*, *Cobalt*, *Verdant*, *Nova*, *Blaze*, *Zephyr*, *Onyx*) across **Grand Prix Cup**, **Single Race**, **Time Trial**, and **Mirror Mode**, with 4 selectable player liveries, rotating/steering wheels, leaning driver helmets, live broadcast HUD, 2D vector speedometer, and real-time 8-racer minimap.
-- **Procedural Web Audio API Synth**: RPM-modulated dual-oscillator kart engine, solar turbine whine, drift tire screech, Overdrive power chord, subtle synthwave pulse, item cues, and victory fanfare (toggle with `M`).
+- **4 Original 3D Circuits with Discoverable Branching Shortcuts** (*Sunset Marina Viaduct*, *Neon Rain Expressway*, *Alpine Aurora Pass*, *Caldera Magma Run*): High-contrast raised apex kerbs, custom GLSL ocean waves / molten lava / shimmering aurora curtains / scrolling boost chevrons, and 2 playable elevated shortcut jump ramps per circuit (also marked as dashed gold paths on the live minimap).
+- **Sculpted Aerodynamic 3D Karts & 8 Color-Distinct Racers**: Extruded beveled monocoque chassis, front wishbone suspension, double-plane rear wings, colored alloy rims, steering driver arms & visored helmets, and orbiting 3D golden stars on single-spin hits.
+- **3-Tier Intent Drift, Apex Grip Bonus & Readable Boost**: Tap `Space`/`Shift` to hop and charge **Cyan → Gold → Magenta** mini-turbos, hug inside apexes for exit speed, draft slipstreams to fuel **Solar Overdrive (`F`/`Q`)**, and feel crisp FOV + plasma flame boost surges.
+- **Comeback Item System & Pre-Impact Telegraphing**: Position-weighted items (`SOLAR_SURGE ×2`, `SLIP_MAGNET`, homing `PULSE_ORB` with 3D lock-on trajectory arc, `CRYO_MINE`, `AEGIS_DOME`, `EMP_RING`) plus a live `! INCOMING ORB` HUD telegraph pill and exact single-360° spin recovery with post-hit invulnerability.
+- **Clean 12-Module ES Architecture**: `tracks.js`, `physics.js`, `items.js`, `ai.js`, `shaders.js`, `textures.js`, `karts3d.js`, `world3d.js`, `hud.js`, `audio.js`, `race.js`, `main.js`.
 
 ## Controls
 
 | Action | Keys |
 | :--- | :--- |
 | Drive / Steer / Brake | `W` `A` `S` `D` or `Arrow Keys` |
-| Hop & 3-Tier Drift Turbo | `Space` or `Shift` |
-| Use Held Item | `E`, `X`, `Enter`, or HUD Click |
+| Hop & 3-Tier Intent Drift | `Space` or `Shift` |
+| Use Held Comeback Item | `E`, `X`, `Enter`, or HUD Click |
 | Activate Solar Overdrive | `F`, `Q`, or HUD Click |
 | Pause / Resume | `P` or `Esc` |
 | Quick Restart | `R` |
@@ -49,7 +44,7 @@ Then open `http://127.0.0.1:8080` in your browser.
 ## Build Deterministic Dossier
 
 ```bash
-MAKEFUN_OUTPUT_DIR=./out node main.ts
+MAKEFUN_OUTPUT_DIR=./out bun main.ts
 ```
 
 ## License

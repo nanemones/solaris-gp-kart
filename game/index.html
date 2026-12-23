@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Solaris GP: Overdrive</title>
+  <title>Solaris GP: Apex</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -11,9 +11,8 @@
     <canvas id="game-canvas" width="1280" height="720"></canvas>
     <canvas id="hud-canvas" width="1280" height="720"></canvas>
 
-    <!-- IN-RACE BROADCAST HUD (kept strictly at screen margins) -->
+    <!-- IN-RACE BROADCAST HUD -->
     <div id="race-hud" class="race-hud hidden">
-      <!-- Top-Left: Position & Lap -->
       <div class="hud-panel hud-top-left">
         <div class="pos-block">
           <span id="hud-pos" class="pos-num">1ST</span>
@@ -26,9 +25,8 @@
         </div>
       </div>
 
-      <!-- Top-Center: Active Item + Solar Overdrive Core -->
       <div class="hud-top-center">
-        <button id="hud-item-slot" class="item-slot" type="button" title="Use Item (E / X)">
+        <button id="hud-item-slot" class="item-slot" type="button" title="Use Comeback Item (E / X)">
           <span class="slot-tag">ITEM [E]</span>
           <span id="hud-item-name" class="slot-value empty">NONE</span>
         </button>
@@ -44,7 +42,6 @@
         </button>
       </div>
 
-      <!-- Top-Right: Timer & Audio Mute -->
       <div class="hud-panel hud-top-right">
         <div class="timer-stack">
           <span class="timer-tag">RACE TIME</span>
@@ -53,10 +50,13 @@
         <button id="mute-btn" class="icon-btn" type="button" title="Toggle Audio (M)">SFX</button>
       </div>
 
+      <!-- Incoming Item Telegraph Warning Pill -->
+      <div id="hud-threat" class="hud-threat hidden">! INCOMING ORB • 18M</div>
+
       <!-- Center Dynamic Event Callout Banner -->
       <div id="hud-banner" class="hud-banner hidden">
         <div id="hud-banner-main" class="banner-main">GO!</div>
-        <div id="hud-banner-sub" class="banner-sub">SOLARIS GP</div>
+        <div id="hud-banner-sub" class="banner-sub">SOLARIS GP: APEX</div>
       </div>
     </div>
 
@@ -64,12 +64,12 @@
     <div id="title-overlay" class="overlay">
       <div class="title-card">
         <div class="title-top">
-          <div class="badge-pill">3D WEBGL ARCADE KART GRAND PRIX</div>
+          <div class="badge-pill">3D PBR WEBGL ARCADE KART GRAND PRIX</div>
           <h1 class="game-logo">
             <span class="logo-main">SOLARIS GP</span>
-            <span class="logo-sub">OVERDRIVE</span>
+            <span class="logo-sub">APEX</span>
           </h1>
-          <p class="tagline">Master 3-tier drift turbos, chain Solar Slipstreams &amp; unleash Overdrive across 4 3D worlds.</p>
+          <p class="tagline">Discover hidden jump shortcuts, master 3-tier apex drifts &amp; swing races with comeback items across 4 3D worlds.</p>
         </div>
 
         <div class="mode-row">
@@ -99,7 +99,7 @@
           <span><kbd>WASD</kbd> / <kbd>Arrows</kbd> Drive</span>
           <span><kbd>Space</kbd> / <kbd>Shift</kbd> Hop &amp; Drift</span>
           <span><kbd>E</kbd> / <kbd>X</kbd> Item</span>
-          <span><kbd>F</kbd> / <kbd>Q</kbd> Solar Overdrive</span>
+          <span><kbd>F</kbd> / <kbd>Q</kbd> Overdrive</span>
           <span><kbd>P</kbd> Pause</span>
           <span><kbd>M</kbd> Audio</span>
         </div>
@@ -110,7 +110,7 @@
     <div id="pause-overlay" class="overlay hidden">
       <div class="modal-card compact">
         <div class="badge-pill">RACE PAUSED</div>
-        <h2 class="modal-title">SOLARIS GP: OVERDRIVE</h2>
+        <h2 class="modal-title">SOLARIS GP: APEX</h2>
         <div class="modal-actions vertical">
           <button id="resume-btn" class="primary-btn" type="button">RESUME RACE</button>
           <button id="restart-btn" class="secondary-btn" type="button">RESTART CIRCUIT</button>
@@ -123,7 +123,7 @@
     <div id="finish-overlay" class="overlay hidden">
       <div class="podium-card">
         <div class="podium-header">
-          <div id="finish-badge" class="badge-pill gold">GRAND PRIX WINNER</div>
+          <div id="finish-badge" class="badge-pill gold">GRAND PRIX CHAMPION</div>
           <h2 id="finish-headline" class="podium-title">1ST PLACE!</h2>
           <p id="finish-circuit" class="podium-sub">ALPINE AURORA PASS • 3 LAPS COMPLETE</p>
         </div>

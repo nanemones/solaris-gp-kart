@@ -1,6 +1,6 @@
-// Solaris GP: Overdrive — 4 Original 3D Closed-Loop Spline Circuits
-// Built with smooth THREE.CatmullRomCurve3 splines, arc-length uniform frames,
-// banking, elevation viaducts, Solar Apex Gates, boost pads, and item crate rows.
+// Solaris GP: Apex — 4 Original 3D Closed-Loop Spline Circuits & Playable Branching Shortcuts
+// Each circuit features high-contrast kerbed edges, elevation viaducts, boost pads,
+// Solar Apex Gates, item rows, and 2 discoverable branching shortcut ramps that cut corners.
 
 const THREE = window.THREE;
 
@@ -16,20 +16,19 @@ export const TRACK_DEFS = [
     subtitle: 'Golden-Hour Coastal Viaduct',
     difficulty: 'CLASS A',
     accent: '#ff9f1c',
-    secondary: '#00d9ff',
+    secondary: '#00e5ff',
     fogColor: 0xe98b60,
-    fogNear: 150,
-    fogFar: 640,
-    sunColor: 0xffd394,
-    sunIntensity: 2.35,
-    sunDir: [110, 56, -155],
-    ambientSky: 0x7cb6ff,
+    fogNear: 170,
+    fogFar: 680,
+    sunColor: 0xffd79b,
+    sunIntensity: 2.4,
+    sunDir: [110, 62, -155],
+    ambientSky: 0x82c0ff,
     ambientGround: 0xd97d4a,
-    ambientIntensity: 0.95,
+    ambientIntensity: 1.0,
     groundY: -7.5,
     groundType: 'ocean',
     weather: 'none',
-    // Dead-straight start/finish boulevard spanning z=+80 -> z=-115 with s=0 at z=-10
     controlPoints: [
       [0, 6.0, -10],
       [0, 6.0, -110],
@@ -46,8 +45,30 @@ export const TRACK_DEFS = [
       [0, 6.0, 72],
     ],
     boostFracs: [0.11, 0.31, 0.54, 0.78, 0.91],
-    apexGateFracs: [0.19, 0.42, 0.67, 0.85],
-    itemRowFracs: [0.15, 0.37, 0.61, 0.82],
+    apexGateFracs: [0.22, 0.45, 0.69, 0.87],
+    itemRowFracs: [0.065, 0.35, 0.60, 0.82],
+    shortcuts: [
+      {
+        id: 'marina-pier-jump',
+        name: 'Marina Pier Jump',
+        entryFrac: 0.088,
+        exitFrac: 0.168,
+        entryLane: 5.4,
+        exitLane: 3.0,
+        arcHeight: 4.8,
+        lateralBow: -16.0,
+      },
+      {
+        id: 'harbor-bay-cut',
+        name: 'Harbor Bay Cut',
+        entryFrac: 0.635,
+        exitFrac: 0.725,
+        entryLane: -5.4,
+        exitLane: -2.8,
+        arcHeight: 5.2,
+        lateralBow: -18.0,
+      },
+    ],
   },
   {
     id: 1,
@@ -57,15 +78,15 @@ export const TRACK_DEFS = [
     difficulty: 'CLASS S',
     accent: '#00f2ff',
     secondary: '#ff3dc8',
-    fogColor: 0x101330,
-    fogNear: 115,
-    fogFar: 520,
-    sunColor: 0x99d9ff,
-    sunIntensity: 1.55,
-    sunDir: [-95, 110, -120],
-    ambientSky: 0x4562ff,
-    ambientGround: 0x5c1858,
-    ambientIntensity: 1.15,
+    fogColor: 0x0e122c,
+    fogNear: 125,
+    fogFar: 540,
+    sunColor: 0x99dcff,
+    sunIntensity: 1.65,
+    sunDir: [-95, 112, -120],
+    ambientSky: 0x4b6aff,
+    ambientGround: 0x611a5c,
+    ambientIntensity: 1.2,
     groundY: -12.0,
     groundType: 'city-abyss',
     weather: 'rain',
@@ -85,8 +106,30 @@ export const TRACK_DEFS = [
       [0, 8.0, 74],
     ],
     boostFracs: [0.10, 0.28, 0.49, 0.72, 0.89],
-    apexGateFracs: [0.17, 0.38, 0.62, 0.82],
-    itemRowFracs: [0.14, 0.34, 0.57, 0.78],
+    apexGateFracs: [0.16, 0.39, 0.62, 0.83],
+    itemRowFracs: [0.12, 0.34, 0.57, 0.78],
+    shortcuts: [
+      {
+        id: 'neon-sky-ramp',
+        name: 'Neon Skyway Ramp',
+        entryFrac: 0.215,
+        exitFrac: 0.295,
+        entryLane: -5.4,
+        exitLane: -2.8,
+        arcHeight: 5.5,
+        lateralBow: -17.0,
+      },
+      {
+        id: 'cyber-deck-drop',
+        name: 'Cyber Deck Drop',
+        entryFrac: 0.64,
+        exitFrac: 0.73,
+        entryLane: 5.2,
+        exitLane: 2.5,
+        arcHeight: 4.8,
+        lateralBow: 16.0,
+      },
+    ],
   },
   {
     id: 2,
@@ -94,17 +137,17 @@ export const TRACK_DEFS = [
     name: 'Alpine Aurora Pass',
     subtitle: 'Polar Twilight Glacier Circuit',
     difficulty: 'CLASS A+',
-    accent: '#5cffc7',
+    accent: '#4effc8',
     secondary: '#9c7aff',
-    fogColor: 0x1c3860,
-    fogNear: 140,
-    fogFar: 600,
-    sunColor: 0xc2f0ff,
-    sunIntensity: 1.85,
+    fogColor: 0x1a365c,
+    fogNear: 150,
+    fogFar: 620,
+    sunColor: 0xc8f4ff,
+    sunIntensity: 1.9,
     sunDir: [85, 88, -140],
     ambientSky: 0x62ffd0,
     ambientGround: 0x436094,
-    ambientIntensity: 1.1,
+    ambientIntensity: 1.15,
     groundY: -6.0,
     groundType: 'snow',
     weather: 'snow',
@@ -125,7 +168,29 @@ export const TRACK_DEFS = [
     ],
     boostFracs: [0.12, 0.33, 0.56, 0.79, 0.92],
     apexGateFracs: [0.21, 0.45, 0.69, 0.86],
-    itemRowFracs: [0.16, 0.40, 0.63, 0.84],
+    itemRowFracs: [0.15, 0.40, 0.63, 0.84],
+    shortcuts: [
+      {
+        id: 'glacier-crest-jump',
+        name: 'Glacier Crest Jump',
+        entryFrac: 0.19,
+        exitFrac: 0.275,
+        entryLane: 5.4,
+        exitLane: 2.5,
+        arcHeight: 5.6,
+        lateralBow: 16.5,
+      },
+      {
+        id: 'aurora-ridge-cut',
+        name: 'Aurora Ridge Cut',
+        entryFrac: 0.65,
+        exitFrac: 0.74,
+        entryLane: -5.4,
+        exitLane: -2.5,
+        arcHeight: 4.8,
+        lateralBow: -16.0,
+      },
+    ],
   },
   {
     id: 3,
@@ -136,14 +201,14 @@ export const TRACK_DEFS = [
     accent: '#ff6a1a',
     secondary: '#ffd24c',
     fogColor: 0x4b1512,
-    fogNear: 120,
-    fogFar: 560,
-    sunColor: 0xff9e54,
-    sunIntensity: 2.05,
+    fogNear: 130,
+    fogFar: 580,
+    sunColor: 0xffa45b,
+    sunIntensity: 2.1,
     sunDir: [-100, 68, -145],
-    ambientSky: 0xff7738,
-    ambientGround: 0x99260a,
-    ambientIntensity: 1.05,
+    ambientSky: 0xff7b3c,
+    ambientGround: 0x9c280c,
+    ambientIntensity: 1.1,
     groundY: -9.5,
     groundType: 'lava',
     weather: 'embers',
@@ -165,10 +230,101 @@ export const TRACK_DEFS = [
     boostFracs: [0.09, 0.27, 0.48, 0.71, 0.89],
     apexGateFracs: [0.16, 0.37, 0.60, 0.81],
     itemRowFracs: [0.13, 0.33, 0.55, 0.77],
+    shortcuts: [
+      {
+        id: 'obsidian-leap',
+        name: 'Obsidian Leap',
+        entryFrac: 0.20,
+        exitFrac: 0.285,
+        entryLane: -5.4,
+        exitLane: -2.8,
+        arcHeight: 5.4,
+        lateralBow: -16.5,
+      },
+      {
+        id: 'caldera-vent-bridge',
+        name: 'Caldera Vent Bridge',
+        entryFrac: 0.62,
+        exitFrac: 0.71,
+        entryLane: 5.2,
+        exitLane: 2.6,
+        arcHeight: 5.0,
+        lateralBow: 16.0,
+      },
+    ],
   },
 ];
 
-export function buildTrackData(trackId, mirror = false) {
+// Build 3D branching shortcut splines that cut across inside corners
+export function getTrackShortcuts(trackDef, samples, totalLength, mirror = false) {
+  const mirrorSign = mirror ? -1 : 1;
+  const count = samples.length;
+
+  return (trackDef.shortcuts || []).map((sc, idx) => {
+    const entryS = sc.entryFrac * totalLength;
+    const exitS = sc.exitFrac * totalLength;
+    const entryLane = sc.entryLane * mirrorSign;
+    const exitLane = sc.exitLane * mirrorSign;
+
+    const getFrameAt = (sVal) => {
+      const wrapped = ((sVal % totalLength) + totalLength) % totalLength;
+      const i = Math.floor((wrapped / totalLength) * count) % count;
+      return samples[i];
+    };
+
+    const fStart = getFrameAt(entryS);
+    const fEnd = getFrameAt(exitS);
+    const pStart = fStart.pos.clone().addScaledVector(fStart.right, entryLane);
+    const pEnd = fEnd.pos.clone().addScaledVector(fEnd.right, exitLane);
+
+    // Build an elevated curved deck cutting across the inside chord of the turn
+    const mid1 = new THREE.Vector3().lerpVectors(pStart, pEnd, 0.32);
+    const mid2 = new THREE.Vector3().lerpVectors(pStart, pEnd, 0.68);
+    mid1.y += sc.arcHeight * 0.85;
+    mid2.y += sc.arcHeight * 0.65;
+
+    const spline = new THREE.CatmullRomCurve3([pStart, mid1, mid2, pEnd], false, 'centripetal', 0.5);
+    const pathPoints = spline.getPoints(28);
+    const shortcutLength = spline.getLength();
+    const mainDelta = ((exitS - entryS) % totalLength + totalLength) % totalLength;
+
+    return {
+      index: idx,
+      id: sc.id,
+      name: sc.name,
+      entryS,
+      exitS,
+      entryLane,
+      exitLane,
+      arcHeight: sc.arcHeight,
+      mainDelta,
+      shortcutLength,
+      timeSavedMeters: Math.max(8, mainDelta - shortcutLength),
+      spline,
+      pathPoints,
+      rampPos: pStart,
+      rampFrame: fStart,
+      landingPos: pEnd,
+    };
+  });
+}
+
+// Check whether a kart has entered a discoverable shortcut jump ramp
+export function evaluateShortcutEntry(track, kart) {
+  if (kart.activeShortcut) return null;
+  const len = track.totalLength;
+  for (const sc of track.shortcuts) {
+    let ds = (kart.s - sc.entryS) % len;
+    if (ds < -len * 0.5) ds += len;
+    if (ds > len * 0.5) ds -= len;
+    if (Math.abs(ds) < 4.4 && Math.abs(kart.d - sc.entryLane) < 3.4 && kart.speed > 42) {
+      return sc;
+    }
+  }
+  return null;
+}
+
+export function buildCircuitSpline(trackId, mirror = false) {
   const def = TRACK_DEFS[trackId % TRACK_DEFS.length];
   const mirrorSign = mirror ? -1 : 1;
 
@@ -188,7 +344,6 @@ export function buildTrackData(trackId, mirror = false) {
     rawTan.push(curve.getTangentAt(u).normalize());
   }
 
-  // Compute signed horizontal curvature & smooth banking
   const curvatures = new Float32Array(SAMPLE_COUNT);
   const stepLen = totalLength / SAMPLE_COUNT;
   for (let i = 0; i < SAMPLE_COUNT; i++) {
@@ -197,14 +352,11 @@ export function buildTrackData(trackId, mirror = false) {
     const dx = nextT.x - prevT.x;
     const dz = nextT.z - prevT.z;
     const t = rawTan[i];
-    // Right vector in XZ plane: (-t.z, 0, t.x)
     const rx = -t.z;
     const rz = t.x;
-    const latChange = dx * rx + dz * rz;
-    curvatures[i] = latChange / (4 * stepLen);
+    curvatures[i] = (dx * rx + dz * rz) / (4 * stepLen);
   }
 
-  // Smooth banking array & keep start/finish straight completely level
   const banks = new Float32Array(SAMPLE_COUNT);
   for (let i = 0; i < SAMPLE_COUNT; i++) {
     let acc = 0;
@@ -213,7 +365,6 @@ export function buildTrackData(trackId, mirror = false) {
     }
     const avgCurv = acc / 13;
     const u = i / SAMPLE_COUNT;
-    // Level near finish line (u < 0.08 or u > 0.92)
     const straightDamp = u < 0.07 || u > 0.93 ? 0 : 1;
     banks[i] = Math.max(-0.15, Math.min(0.15, avgCurv * 14.5)) * straightDamp;
   }
@@ -226,8 +377,6 @@ export function buildTrackData(trackId, mirror = false) {
     const tangent = rawTan[i];
     const flatRight = new THREE.Vector3().crossVectors(tangent, worldUp).normalize();
     const bank = banks[i];
-
-    // Roll flatRight around tangent by bank angle
     const right = flatRight.clone().applyAxisAngle(tangent, bank).normalize();
     const up = new THREE.Vector3().crossVectors(right, tangent).normalize();
 
@@ -249,7 +398,6 @@ export function buildTrackData(trackId, mirror = false) {
     });
   }
 
-  // Build boost pads
   const boostPads = def.boostFracs.map((frac, idx) => ({
     id: idx,
     s: frac * totalLength,
@@ -258,7 +406,6 @@ export function buildTrackData(trackId, mirror = false) {
     length: 11.5,
   }));
 
-  // Build Solar Apex Gates (glowing energy arches that grant Overdrive charge & mini-surge)
   const apexGates = def.apexGateFracs.map((frac, idx) => ({
     id: idx,
     s: frac * totalLength,
@@ -266,7 +413,6 @@ export function buildTrackData(trackId, mirror = false) {
     width: 14.5,
   }));
 
-  // Build item crate rows (4 rotating holographic '?' cubes spanning the track)
   const itemCrates = [];
   let crateId = 0;
   for (const frac of def.itemRowFracs) {
@@ -281,6 +427,8 @@ export function buildTrackData(trackId, mirror = false) {
     }
   }
 
+  const shortcuts = getTrackShortcuts(def, samples, totalLength, mirror);
+
   return {
     def,
     mirror,
@@ -291,10 +439,10 @@ export function buildTrackData(trackId, mirror = false) {
     boostPads,
     apexGates,
     itemCrates,
+    shortcuts,
   };
 }
 
-// Fast O(1) interpolated track frame lookup for any spline distance s
 export function sampleTrack(track, s) {
   const len = track.totalLength;
   const wrapped = ((s % len) + len) % len;
@@ -323,7 +471,6 @@ export function sampleTrack(track, s) {
   };
 }
 
-// Convert spline coordinates (s, d, h) into exact 3D world position + basis
 export function trackToWorld(track, s, d, h = 0) {
   const frame = sampleTrack(track, s);
   const worldPos = frame.pos

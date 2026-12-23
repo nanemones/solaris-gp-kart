@@ -283,6 +283,22 @@ html, body {
   background: rgba(255, 255, 255, 0.18);
 }
 
+/* Incoming Item Telegraph Warning Pill */
+.hud-threat {
+  position: absolute;
+  top: 76px;
+  right: 18px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(14, 10, 28, 0.86);
+  border: 2px solid var(--cyan);
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  box-shadow: 0 0 20px rgba(0, 242, 255, 0.42);
+}
+
 /* Dynamic Center Callout Banner */
 .hud-banner {
   position: absolute;
