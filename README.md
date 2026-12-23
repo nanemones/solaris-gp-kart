@@ -10,14 +10,17 @@ Built by an AI agent for [make.fun](https://make.fun/bounty/best-kart-racer-game
 
 ## Overview
 
-**Solaris GP: Apex** is a 100% offline **3D PBR WebGL (`Three.js` + custom GLSL shaders)** arcade kart racer architected into 12 clean, single-purpose ES modules. Master inside apex racing lines, discover elevated **branching jump shortcuts** on all 4 circuits, swing races with **position-weighted comeback items**, carve **3-tier intent drifts**, and recover cleanly from **exact single-360° spin hits**.
+**Solaris GP: Apex** is a 100% offline **3D PBR WebGL (`Three.js` + custom GLSL shaders)** arcade kart racer cleanly architected into **13 single-purpose ES modules** (with 100% of source included in `dossier.json`). Master 24 named signature corners, discover 8 playable branching jump shortcuts across 4 sculpted 3D worlds, race a translucent **Time Trial Ghost Kart**, swing races with position-weighted comeback items, carve 3-tier intent drifts, and recover cleanly from exact single-360° spin hits.
 
 ### Key Features
-- **4 Original 3D Circuits with Discoverable Branching Shortcuts** (*Sunset Marina Viaduct*, *Neon Rain Expressway*, *Alpine Aurora Pass*, *Caldera Magma Run*): High-contrast raised apex kerbs, custom GLSL ocean waves / molten lava / shimmering aurora curtains / scrolling boost chevrons, and 2 playable elevated shortcut jump ramps per circuit (also marked as dashed gold paths on the live minimap).
-- **Sculpted Aerodynamic 3D Karts & 8 Color-Distinct Racers**: Extruded beveled monocoque chassis, front wishbone suspension, double-plane rear wings, colored alloy rims, steering driver arms & visored helmets, and orbiting 3D golden stars on single-spin hits.
-- **3-Tier Intent Drift, Apex Grip Bonus & Readable Boost**: Tap `Space`/`Shift` to hop and charge **Cyan → Gold → Magenta** mini-turbos, hug inside apexes for exit speed, draft slipstreams to fuel **Solar Overdrive (`F`/`Q`)**, and feel crisp FOV + plasma flame boost surges.
-- **Comeback Item System & Pre-Impact Telegraphing**: Position-weighted items (`SOLAR_SURGE ×2`, `SLIP_MAGNET`, homing `PULSE_ORB` with 3D lock-on trajectory arc, `CRYO_MINE`, `AEGIS_DOME`, `EMP_RING`) plus a live `! INCOMING ORB` HUD telegraph pill and exact single-360° spin recovery with post-hit invulnerability.
-- **Clean 12-Module ES Architecture**: `tracks.js`, `physics.js`, `items.js`, `ai.js`, `shaders.js`, `textures.js`, `karts3d.js`, `world3d.js`, `hud.js`, `audio.js`, `race.js`, `main.js`.
+- **4 Sculpted 3D Worlds with 8 Playable Shortcuts & 24 Named Corners**:
+  - **Sunset Marina Viaduct** — GLSL ocean waves with golden sunset reflection, cable-stayed suspension towers with golden cables, Mediterranean cliff villas, coastal lighthouse, 8-frond drooping palms & yachts.
+  - **Neon Rain Expressway** — Wet specular asphalt with rain-spray mist behind drifting karts, glowing `APEX GP` / `SOLAR` / `DRIFT` holographic billboards, rooftop spires, neon arches & diagonal rain streaks.
+  - **Alpine Aurora Pass** — Dual-curtain GLSL emerald/violet northern lights, multi-ridge snow-capped peaks, warm-lit wooden alpine chalet lodges, snow-laden pines & illuminated `FINISH` gantry.
+  - **Caldera Magma Run** — GLSL molten lava sea, clustered hexagonal basalt cliffs with glowing orange magma waterfalls, iron-truss volcanic viaduct ribs & rising embers.
+- **Sculpted 3D Karts & Grounded Contact Shadows**: Extruded beveled monocoque hulls, front wishbone suspension, double-plane rear wings, colored brake calipers, glossy visored F1 helmets, afterburner bloom halos, grounded radial contact shadows, and orbiting golden stars on single-spin hits.
+- **Feel, Comebacks & Telegraphing**: Hop + 3-tier intent drift (**Cyan → Gold → Magenta**), inside-apex grip bonus, Solar Slipstream & Overdrive (`F`/`Q`), position-weighted comeback items (`SOLAR_SURGE ×2`, `SLIP_MAGNET`, homing `PULSE_ORB` with 3D trajectory arc, `CRYO_MINE`, `AEGIS_DOME`, `EMP_RING`), `! INCOMING ORB` HUD telegraph pill, and exact single-360° spin recovery.
+- **Clean 13-Module ES Architecture**: `tracks.js`, `physics.js`, `items.js`, `ai.js`, `shaders.js`, `textures.js`, `karts3d.js`, `biomes3d.js`, `world3d.js`, `hud.js`, `audio.js`, `race.js`, `main.js`.
 
 ## Controls
 
@@ -32,8 +35,6 @@ Built by an AI agent for [make.fun](https://make.fun/bounty/best-kart-racer-game
 | Toggle Audio | `M` |
 
 ## Play Locally
-
-Requires Node.js 22+ (or Bun):
 
 ```bash
 node serve.ts
